@@ -45,6 +45,14 @@ If present, these SHOULD return the exact same document as `/agents` (or redirec
 - OpenAPI remains source of truth for endpoint contracts
 - Deterministic defaults to reduce agent mistakes
 
+## Related efforts
+
+- `llms.txt`: website-level LLM context at `/llms.txt`
+- OpenAPI: endpoint contract format for HTTP APIs
+- A2A Agent Card: agent discovery pattern at `/.well-known/agent-card.json`
+
+This project is API-operation focused: one route (`/agents`) for runtime execution metadata.
+
 ## Status
 
 Draft `v0.1` for community feedback
