@@ -1,0 +1,64 @@
+{
+  "spec_version": "0.1",
+  "api_name": "Example Payments API",
+  "base_urls": {
+    "production": "https://api.example.com",
+    "sandbox": "https://sandbox-api.example.com"
+  },
+  "auth": {
+    "schemes": ["oauth2_client_credentials"],
+    "token_url": "https://auth.example.com/oauth/token",
+    "scopes": ["payments:read", "payments:write"]
+  },
+  "versioning": {
+    "strategy": "header",
+    "header": "X-API-Version",
+    "supported": ["2026-01-01", "2025-11-01"],
+    "default": "2026-01-01",
+    "deprecation_policy_url": "https://developer.example.com/policies/versioning"
+  },
+  "rate_limits": {
+    "global_rps": 20,
+    "burst": 40,
+    "headers": {
+      "remaining": "X-RateLimit-Remaining",
+      "reset": "X-RateLimit-Reset"
+    }
+  },
+  "retries": {
+    "retryable_http_statuses": [408, 425, 429, 500, 502, 503, 504],
+    "backoff": "exponential_jitter"
+  },
+  "error_model": {
+    "format": "application/problem+json",
+    "retryable_codes": ["rate_limit", "timeout", "upstream_unavailable"]
+  },
+  "pagination": {
+    "type": "cursor",
+    "cursor_param": "cursor",
+    "limit_param": "limit",
+    "max_limit": 100
+  },
+  "idempotency": {
+    "supported": true,
+    "header": "Idempotency-Key",
+    "ttl_hours": 24
+  },
+  "specs": [
+    {
+      "type": "openapi",
+      "url": "https://api.example.com/openapi.json"
+    },
+    {
+      "type": "human_docs",
+      "url": "https://developer.example.com/docs"
+    }
+  ],
+  "health": {
+    "status_url": "https://status.example.com/api/summary"
+  },
+  "support": {
+    "contact_url": "https://developer.example.com/support",
+    "incident_url": "https://status.example.com"
+  }
+}

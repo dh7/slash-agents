@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agents Endpoint Standard</title>
+    <meta
+      name="description"
+      content="A simple /agents convention for APIs so AI agents can learn how to use an API from one URL."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <header class="hero">
+      <p class="kicker">Draft v0.1</p>
+      <h1>Agents Endpoint Standard</h1>
+      <p>
+        One predictable API route for agents:
+        <code>GET /agents</code>
+      </p>
+      <div class="actions">
+        <a href="../spec/agents-endpoint-v0.1.md">Read the spec</a>
+        <a href="../examples/agents.json">See JSON example</a>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>Why this exists</h2>
+        <p>
+          Agents can parse endpoint schemas, but usually miss runtime behavior:
+          auth flows, pagination, retries, idempotency, rate limits, and versioning.
+          The <code>/agents</code> document makes these rules explicit in one fetch.
+        </p>
+      </section>
+
+      <section>
+        <h2>Discovery model</h2>
+        <pre><code>Base URL: https://api.example.com
+
+GET /agents                         # canonical
+GET /.well-known/agents            # optional compatibility
+GET /.well-known/agent-api         # optional compatibility</code></pre>
+      </section>
+
+      <section>
+        <h2>Core fields</h2>
+        <p>
+          <code>auth</code>, <code>versioning</code>, <code>rate_limits</code>,
+          <code>retries</code>, <code>idempotency</code>, <code>pagination</code>,
+          <code>error_model</code>, <code>specs</code>, optional <code>health</code>.
+        </p>
+      </section>
+
+      <section>
+        <h2>Principles</h2>
+        <ul>
+          <li>Keep it operational and compact.</li>
+          <li>Do not replace OpenAPI.</li>
+          <li>Optimize for deterministic agent execution.</li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
