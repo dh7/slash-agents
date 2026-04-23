@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Agents Endpoint Standard</title>
+    <title>SlashAgents</title>
     <meta
       name="description"
-      content="A simple /agents convention for APIs so AI agents can learn how to use an API from one URL."
+      content="SlashAgents defines /agents as a plain-text runtime guide endpoint for APIs, complementary to /openapi.json and /docs."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,52 +20,53 @@
     <div class="bg-grid"></div>
     <header class="hero">
       <p class="kicker">Draft v0.1</p>
-      <h1>Agents Endpoint Standard</h1>
+      <h1>SlashAgents</h1>
       <p>
-        One predictable API route for agents:
-        <code>GET /agents</code>
+        One predictable API route for autonomous clients:
+        <code>GET /agents</code> (plain text)
       </p>
       <div class="actions">
-        <a href="../spec/agents-endpoint-v0.1.md">Read the spec</a>
-        <a href="../examples/agents.json">See JSON example</a>
+        <a href="../spec/slashagents-v0.1.md">Read the convention</a>
+        <a href="../examples/agents.txt">See plain-text example</a>
       </div>
     </header>
 
     <main>
       <section>
-        <h2>Why this exists</h2>
+        <h2>Complementary by design</h2>
         <p>
-          Agents can parse endpoint schemas, but usually miss runtime behavior:
-          auth flows, pagination, retries, idempotency, rate limits, and versioning.
-          The <code>/agents</code> document makes these rules explicit in one fetch.
+          SlashAgents does not replace OpenAPI or docs pages. It complements them.
+          <code>/openapi.json</code> is the schema. <code>/agents</code> is the runtime guide.
+        </p>
+        <pre><code>curl https://api.example.com/openapi.json   # schema (auto-generated)
+curl https://api.example.com/docs           # human docs UI
+curl https://api.example.com/agents         # plain-text runtime guide</code></pre>
+      </section>
+
+      <section>
+        <h2>Context is a feature</h2>
+        <p>
+          The guide can include free-form context: workload assumptions,
+          compliance boundaries, operational caveats, and edge-case advice.
+          This is intentionally flexible.
         </p>
       </section>
 
       <section>
-        <h2>Discovery model</h2>
-        <pre><code>Base URL: https://api.example.com
-
-GET /agents                         # canonical
-GET /.well-known/agents            # optional compatibility
-GET /.well-known/agent-api         # optional compatibility</code></pre>
-      </section>
-
-      <section>
-        <h2>Core fields</h2>
+        <h2>Suggested sections</h2>
         <p>
-          <code>auth</code>, <code>versioning</code>, <code>rate_limits</code>,
-          <code>retries</code>, <code>idempotency</code>, <code>pagination</code>,
-          <code>error_model</code>, <code>specs</code>, optional <code>health</code>.
+          <code>Context</code>, <code>Auth</code>, <code>Limits</code>, <code>Retries</code>,
+          <code>Idempotency</code>, <code>Pagination</code>, <code>Errors</code>,
+          <code>Specs</code>, <code>Runtime</code>. These are suggestions, not required fields.
         </p>
       </section>
 
       <section>
-        <h2>Principles</h2>
-        <ul>
-          <li>Keep it operational and compact.</li>
-          <li>Do not replace OpenAPI.</li>
-          <li>Optimize for deterministic agent execution.</li>
-        </ul>
+        <h2>Optional JSON</h2>
+        <p>
+          Teams may also publish <code>/agents.json</code> for strict parsing,
+          but the canonical endpoint in this convention is plain-text <code>/agents</code>.
+        </p>
       </section>
     </main>
   </body>
